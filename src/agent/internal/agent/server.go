@@ -6680,7 +6680,7 @@ const webUI = `<!DOCTYPE html>
             if (!res.ok) {
                 const detail = await res.text() || 'Device audio recording failed to start.';
                 if (detail.indexOf('audio service') !== -1 || detail.indexOf('audio_service') !== -1 || detail.indexOf('no such file') !== -1) {
-                    throw new Error('Audio service is not running. Run: /etc/init.d/S53audio_service start');
+                    throw new Error('Audio service is not running. Start it with the device service manager.');
                 }
                 throw new Error(detail);
             }

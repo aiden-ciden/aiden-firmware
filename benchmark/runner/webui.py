@@ -1697,7 +1697,7 @@ def validate_agent_toml(content: str) -> None:
     try:
         import tomllib
     except ModuleNotFoundError:
-        return
+        import tomli as tomllib
     try:
         tomllib.loads(content)
     except tomllib.TOMLDecodeError as exc:

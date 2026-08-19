@@ -910,6 +910,7 @@ func TestBundledDeviceOperatorContainsEmbeddedDevicePlaybooks(t *testing.T) {
 		"SERVICE_RECOVERING",
 		"frame_service_cli --socket /run/frame_service/frame_service.sock health",
 		"frame_service_cli --socket /run/frame_service/frame_service.sock restart",
+		"systemctl restart aiden-frame.service",
 		"/etc/init.d/S52frame_service restart",
 	} {
 		if !strings.Contains(deviceContent, want) {
