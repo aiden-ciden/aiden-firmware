@@ -70,7 +70,6 @@ void FrameCaptureManager::run() {
             recover(&backoff_ms, "open failed", true);
             continue;
         }
-        server_->set_state("RUNNING");
         backoff_ms = options_.recovery_initial_backoff_ms > 0 ? options_.recovery_initial_backoff_ms : 1;
         bool have_next_publish_time = false;
         std::chrono::steady_clock::time_point next_publish_time;
